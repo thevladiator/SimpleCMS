@@ -19,37 +19,37 @@
    {
       "title": "7-Day Tuscany Itinerary - A Logistical Guide to 8 Iconic Stops",
       "slug": "tuscany-itinerary-7-days",
-      "category": "Italy Travel",
+      "category": "Italy",
       "tags": ["Road Trips","Tuscany"]
     },
     {
       "title": "5 Best Road Trips in France",
       "slug": "france-best-roadtrips",
-      "category": "France Travel",
+      "category": "France",
       "tags": ["Road Trips"]
     },
     {
       "title": "5 Best Things to See in France",
       "slug": "france-best-things",
-      "category": "France Travel",
+      "category": "France",
       "tags": ["Tourist Attractions"]
     },
     {
       "title": "5 Best Things to See in Iceland",
       "slug": "iceland-best-things",
-      "category": "Iceland Travel",
+      "category": "Iceland",
       "tags": ["Tourist Attractions"]
     },
     {
       "title": "5 Best Places for Shopping in Paris",
       "slug": "paris-best-shopping",
-      "category": "France Travel",
+      "category": "France",
       "tags": ["Paris", "Shopping"]
     },
     {
       "title": "5 Best Things to See in Paris",
       "slug": "paris-best-things",
-      "category": "France Travel",
+      "category": "France",
       "tags": ["Paris", "Tourist Attractions"]
     }
   ]
