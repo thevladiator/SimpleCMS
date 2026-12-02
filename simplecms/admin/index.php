@@ -80,6 +80,71 @@
           status.textContent = error.message;
         }
       }
+
+      function doneEditingArticle() {
+        document.getElementById('article-editor').hidden = true;
+        document.getElementById('article-html').value = '';
+        document.getElementById('article-slug').value = '';
+        document.getElementById('editor-status').textContent = '';
+      }
+
+      async function editConfiguration(fileKey, fileName) {
+        const status = document.getElementById('configuration-status');
+        status.textContent = 'Loading file...';
+        try {
+          const response = await fetch('configuration-content.php?file=' + encodeURIComponent(fileKey));
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to load file.');
+          document.getElementById('configuration-editor-title').textContent = 'Editing: ' + fileName;
+          document.getElementById('configuration-file-key').value = fileKey;
+          document.getElementById('configuration-content').value = result.content;
+          status.textContent = '';
+          document.getElementById('configuration-editor').hidden = false;
+          document.getElementById('configuration-content').focus();
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
+
+      async function saveConfiguration() {
+        const status = document.getElementById('configuration-status');
+        status.textContent = 'Saving...';
+        try {
+          const response = await fetch('configuration-content.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              file: document.getElementById('configuration-file-key').value,
+              content: document.getElementById('configuration-content').value
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to save file.');
+          status.textContent = 'Saved successfully.';
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
+
+      function doneEditingConfiguration() {
+        document.getElementById('configuration-editor').hidden = true;
+        document.getElementById('configuration-content').value = '';
+        document.getElementById('configuration-file-key').value = '';
+        document.getElementById('configuration-status').textContent = '';
+      }
+
+      async function publishStyles() {
+        const status = document.getElementById('styles-publish-status');
+        status.textContent = 'Publishing...';
+        try {
+          const response = await fetch('publish-styles.php', { method: 'POST' });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to publish stylesheet.');
+          status.textContent = 'Published successfully.';
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
     </script>
   </head>
   <body>
@@ -87,6 +152,30 @@
     <ol>
       <li><a href="javascript:void(0);" onclick="generateSite();">Generate Entire Static Blog</a></li>
     </ol>
+    <h2>Configuration</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Description</th>
+          <th>Name</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>Database</td><td>simplecms-db.json</td><td><button type="button" onclick="editConfiguration('database', 'simplecms-db.json')">Edit</button> <button type="button" onclick="generateSite()">Re-Generate Site</button></td></tr>
+        <tr><td>Site configuration</td><td>config.properties</td><td><button type="button" onclick="editConfiguration('properties', 'config.properties')">Edit</button> <button type="button" onclick="generateSite()">Re-Generate Site</button></td></tr>
+        <tr><td>Styles</td><td>site.css</td><td><button type="button" onclick="editConfiguration('styles', 'site.css')">Edit</button> <button type="button" onclick="publishStyles()">Publish</button> <span id="styles-publish-status" role="status" aria-live="polite"></span></td></tr>
+      </tbody>
+    </table>
+    <section id="configuration-editor" hidden>
+      <h2 id="configuration-editor-title">Editing configuration</h2>
+      <input type="hidden" id="configuration-file-key">
+      <label for="configuration-content">File contents</label>
+      <textarea id="configuration-content" spellcheck="false"></textarea>
+      <button type="button" onclick="saveConfiguration()">Save</button>
+      <button type="button" onclick="doneEditingConfiguration()">Done</button>
+      <span id="configuration-status" role="status" aria-live="polite"></span>
+    </section>
     <h2>Articles:</h2>
     <table>
       <thead>
@@ -125,6 +214,7 @@ foreach($articles as $article) {
       <label for="article-html">Article HTML</label>
       <textarea id="article-html" spellcheck="false"></textarea>
       <button type="button" onclick="saveArticle()">Save</button>
+      <button type="button" onclick="doneEditingArticle()">Done</button>
       <span id="editor-status" role="status" aria-live="polite"></span>
     </section>
     <h2>Output:</h2>

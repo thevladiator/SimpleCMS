@@ -51,11 +51,13 @@ table th, table td {
   padding: 5px;
 }
 
-#article-editor {
+#article-editor,
+#configuration-editor {
   margin-top: 24px;
 }
 
-#article-html {
+#article-html,
+#configuration-content {
   display: block;
   box-sizing: border-box;
   width: 100%;
@@ -71,6 +73,7 @@ table th, table td {
   tab-size: 2;
 }
 
-#editor-status {
+#editor-status,
+#configuration-status {
   margin-left: 10px;
 }
