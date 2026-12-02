@@ -1,6 +1,6 @@
 {
-  "categories": ["France Travel","Iceland Travel"],
-  "tags": ["Road Trips","Paris","Shopping","Tourist Attractions"],
+  "categories": ["France","Iceland","Italy"],
+  "tags": ["Road Trips","Paris","Shopping","Tourist Attractions","Tuscany"],
   "pages": [
     {
       "title": "Home",
@@ -16,6 +16,12 @@
     }
   ],
   "articles": [
+   {
+      "title": "7-Day Tuscany Itinerary - A Logistical Guide to 8 Iconic Stops",
+      "slug": "tuscany-itinerary-7-days",
+      "category": "Italy Travel",
+      "tags": ["Road Trips","Tuscany"]
+    },
     {
       "title": "5 Best Road Trips in France",
       "slug": "france-best-roadtrips",

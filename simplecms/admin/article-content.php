@@ -38,6 +38,9 @@ $config = new Config();
 $articlePath = $config->CONTENT_ROOT . '/articles/' . $slug . '.html';
 
 if ($method === 'GET') {
+  if (!file_exists($articlePath)) {
+    respond(200, ['content' => '']);
+  }
   if (!is_file($articlePath) || !is_readable($articlePath)) {
     respond(404, ['error' => 'Article content file not found.']);
   }
@@ -51,6 +54,10 @@ if ($method === 'GET') {
 $content = $payload['content'] ?? null;
 if (!is_string($content)) {
   respond(400, ['error' => 'Article content must be text.']);
+}
+$articleDirectory = dirname($articlePath);
+if (!is_dir($articleDirectory) && !mkdir($articleDirectory, 0775, true) && !is_dir($articleDirectory)) {
+  respond(500, ['error' => 'Unable to create the articles directory.']);
 }
 if (file_put_contents($articlePath, $content, LOCK_EX) === false) {
   respond(500, ['error' => 'Unable to save article content.']);
