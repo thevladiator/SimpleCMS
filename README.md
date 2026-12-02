@@ -27,7 +27,9 @@ To install `SimpleCMS`, follow these steps:
 2. Directory structure:
   - SimpleCMS
     - admin
-        index.html // admin index. This is the entry point of the application
+        index.php // admin entry point
+      - media // admin favicons
+      - styles // admin stylesheet
     - content
       - config
         - config.properties // site-specific settings; keep this with content when deploying updates
@@ -42,7 +44,6 @@ To install `SimpleCMS`, follow these steps:
       - config // configuration object created from config.properties
       - domain // these are the domain objects
       - generators // site generator scripts
-      - styles // style sheet which will be copied to the site
       - templates // templates
       - utils // common utilities
 
