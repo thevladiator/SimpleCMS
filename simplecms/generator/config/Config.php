@@ -16,7 +16,7 @@ class Config {
 
   public function __construct() {
     $this->PROJECT_ROOT = dirname(dirname(__DIR__));
-    $properties = $this->loadProperties(file: $this->PROJECT_ROOT . '/config/config.properties');
+    $properties = $this->loadProperties(file: $this->PROJECT_ROOT . '/content/config/config.properties');
     $this->CONTENT_ROOT = $this->PROJECT_ROOT . $properties['CONTENT_ROOT'];
     $this->GENERATOR_ROOT = $this->PROJECT_ROOT . $properties['GENERATOR_ROOT'];
     $this->DATABASE_LOCATION = $this->PROJECT_ROOT . $properties['CONTENT_DB_LOCATION'];

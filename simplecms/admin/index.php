@@ -22,7 +22,7 @@
         xhr.send();
       }
 
-      function generateArticle(slug) {
+      function publishArticle(slug) {
         document.getElementById('output').innerHTML = '';
         var xhr = new XMLHttpRequest();
         xhr.open('GET', '../generator/generators/generateSingleArticle.php?slug=' + encodeURIComponent(slug), true);
@@ -33,6 +33,15 @@
         };
         xhr.send();
       }
+
+      document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.last-published[data-timestamp]').forEach(function (cell) {
+          const timestamp = Number(cell.dataset.timestamp);
+          if (Number.isFinite(timestamp)) {
+            cell.textContent = new Date(timestamp * 1000).toLocaleString();
+          }
+        });
+      });
 
       async function editArticle(slug, title) {
         const status = document.getElementById('editor-status');
@@ -83,7 +92,8 @@
       <thead>
         <tr>
           <th>Title</th>
-          <th>Last Generated</th>
+          <th>Slug</th>
+          <th>Last Published</th>
           <th>Actions</th>
         </tr>
       </thead>
@@ -96,12 +106,15 @@ $config = new Config();
 $articles = $contentList->getArticles();
 foreach($articles as $article) {
   $filePath = $config->SITE_ROOT . "/articles/{$article->slug}.html";
-  $lastGenerated = file_exists($filePath) ? date('Y-m-d H:i:s', filemtime($filePath)) : 'Not generated yet';
+  $publishedAt = file_exists($filePath) ? filemtime($filePath) : null;
   $title = htmlspecialchars($article->title, ENT_QUOTES, 'UTF-8');
+  $displaySlug = htmlspecialchars($article->slug, ENT_QUOTES, 'UTF-8');
+  $articleUrl = htmlspecialchars(rtrim($config->SITE_URL_ROOT, '/') . '/articles/' . rawurlencode($article->slug) . '.html', ENT_QUOTES, 'UTF-8');
   $jsTitle = json_encode($article->title, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
   $jsSlug = json_encode($article->slug, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
-  $generated = htmlspecialchars($lastGenerated, ENT_QUOTES, 'UTF-8');
-  echo "<tr><td>{$title}</td><td>{$generated}</td><td><button type=\"button\" onclick='editArticle({$jsSlug}, {$jsTitle})'>Edit</button> <button type=\"button\" onclick='generateArticle({$jsSlug})'>Generate</button></td></tr>";
+  $publishedDisplay = $publishedAt === null ? 'Not published yet' : '';
+  $timestampAttribute = $publishedAt === null ? '' : ' data-timestamp="' . (int)$publishedAt . '"';
+  echo "<tr><td>{$title}</td><td><a href=\"{$articleUrl}\" target=\"_blank\" rel=\"noopener\">{$displaySlug}</a></td><td class=\"last-published\"{$timestampAttribute}>{$publishedDisplay}</td><td><button type=\"button\" onclick='editArticle({$jsSlug}, {$jsTitle})'>Edit</button> <button type=\"button\" onclick='publishArticle({$jsSlug})'>Publish</button></td></tr>";
 }
 ?>
       </tbody>

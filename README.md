@@ -28,9 +28,9 @@ To install `SimpleCMS`, follow these steps:
   - SimpleCMS
     - admin
         index.html // admin index. This is the entry point of the application
-    - config
-      - config.properties // config the locations for your content and production site
     - content
+      - config
+        - config.properties // site-specific settings; keep this with content when deploying updates
       - articles // this is for your content
       - database // this is the json file for linking the content
     - database
@@ -47,7 +47,7 @@ To install `SimpleCMS`, follow these steps:
       - utils // common utilities
 
 3. Usage:
-  - Edit config/Config.php with the correct values for all the variables.
+  - Edit content/config/config.properties with the correct values for your site.
   - Add articles to /content/articles, properly formatted with HTML formatting tags.
   - Edit database/articles-db.json with Categories and Tags and an entry for each article.
   - Access index.html and press Generate Site link. This will create all static html files and place them in SITE_ROOT
