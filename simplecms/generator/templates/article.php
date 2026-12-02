@@ -15,8 +15,8 @@
   </head>
   <body>
     <?php
-      include (dirname(__DIR__) . '/components/header.php');
-      include (dirname(__DIR__) . '/components/menu.html');
+      include (dirname(dirname(__DIR__)) . '/content/components/header.php');
+      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
     ?>
     <aside>
       <?php echo $article->printArticleMetadata(); ?>
@@ -28,8 +28,8 @@
       <?php echo $article->printArticleMetadata(); ?>
     </aside>
     <?php
-      include (dirname(__DIR__) . '/components/menu.html'); 
-      include (dirname(__DIR__) . '/components/footer.php');
+      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      include (dirname(dirname(__DIR__)) . '/content/components/footer.php');
     ?>
   </body>
 </html>

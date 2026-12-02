@@ -64,7 +64,7 @@ class SiteGenerator {
 
   public function generateMenu() {
     $menuInputFile = $this->config->GENERATOR_ROOT . "/templates/menu.php";
-    $menuOutputFile = $this->config->GENERATOR_ROOT . "/components/menu.html";
+    $menuOutputFile = $this->config->CONTENT_ROOT . "/components/menu.html";
     ob_start();
     extract(['menuListHtml' => $this->contentList->getMenu()]);
     include $menuInputFile;
