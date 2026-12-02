@@ -16,7 +16,7 @@
   <body>
     <?php 
       include (dirname(dirname(__DIR__)) . '/content/components/header.php');
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
     ?>
     <main>
       <h2><?php echo $category->title; ?> Articles:</h2>
@@ -25,7 +25,7 @@
       </ul>
     </main>
     <?php
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
       include (dirname(dirname(__DIR__)) . '/content/components/footer.php');
     ?>
   </body>

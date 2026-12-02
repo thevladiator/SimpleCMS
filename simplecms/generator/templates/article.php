@@ -16,7 +16,7 @@
   <body>
     <?php
       include (dirname(dirname(__DIR__)) . '/content/components/header.php');
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
     ?>
     <aside>
       <?php echo $article->printArticleMetadata(); ?>
@@ -28,7 +28,7 @@
       <?php echo $article->printArticleMetadata(); ?>
     </aside>
     <?php
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
       include (dirname(dirname(__DIR__)) . '/content/components/footer.php');
     ?>
   </body>

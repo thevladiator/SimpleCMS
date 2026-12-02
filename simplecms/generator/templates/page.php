@@ -16,13 +16,13 @@
   <body>
     <?php
       include (dirname(dirname(__DIR__)) . '/content/components/header.php');
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
     ?>
     <main>
       <?php require (dirname(dirname(__DIR__)) . "/content/pages/{$page->slug}.html"); ?>
     </main>
     <?php
-      include (dirname(dirname(__DIR__)) . '/content/components/menu.html');
+      echo $menuHtml;
       include (dirname(dirname(__DIR__)) . '/content/components/footer.php');
     ?>
   </body>

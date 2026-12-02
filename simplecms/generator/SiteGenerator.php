@@ -8,12 +8,14 @@ class SiteGenerator {
   private $contentList;
   private $config;
   private $applyMinification;
+  private string $menuHtml;
 
   // Constructor
   public function __construct() {
     $this->contentList = new ContentList();
     $this->config = new Config();
     $this->applyMinification = Utilities::parseBoolean($this->config->MINIFY_HTML);
+    $this->menuHtml = $this->buildMenuHtml();
   }
 
   public function getSiteRoot(): string {
@@ -24,7 +26,6 @@ class SiteGenerator {
     $this->cleanupSiteFolders(strval($this->config->SITE_ROOT));
     $this->copyStyles(strval($this->config->SITE_ROOT));
     $this->copyMedia(strval($this->config->SITE_ROOT));
-    $this->generateMenu();
     $this->generateArticleFiles(strval($this->config->SITE_ROOT));
     $this->generatePageFiles(strval($this->config->SITE_ROOT));
     $this->generateCategoryPages(strval($this->config->SITE_ROOT));
@@ -46,6 +47,7 @@ class SiteGenerator {
     extract(['siteName' => $this->config->SITE_NAME]);
     extract(['siteDescription' => $this->config->SITE_DESCRIPTION]);
     extract(['siteKeywords' => $this->config->SITE_KEYWORDS]);
+    extract(['menuHtml' => $this->menuHtml]);
     extract(['articleListHtml' => $articleListHtml]);
     extract(['pageListHtml' => $pageListHtml]);
     extract(['categoryListHtml' => $categoryListHtml]);
@@ -62,16 +64,12 @@ class SiteGenerator {
     echo "<br />+ Generated: $homeOutputFile";
   }
 
-  public function generateMenu() {
+  private function buildMenuHtml(): string {
     $menuInputFile = $this->config->GENERATOR_ROOT . "/templates/menu.php";
-    $menuOutputFile = $this->config->CONTENT_ROOT . "/components/menu.html";
     ob_start();
     extract(['menuListHtml' => $this->contentList->getMenu()]);
     include $menuInputFile;
-    $htmlContent = ob_get_contents();
-    ob_end_clean();
-    file_put_contents($menuOutputFile, $htmlContent);
-    echo "<br />+ Generated: $menuOutputFile";
+    return ob_get_clean();
   }
 
   public function generateArticleFiles(string $outputRoot) {
@@ -83,6 +81,7 @@ class SiteGenerator {
       extract(['siteAddress' => $this->config->SITE_ADDRESS]);
       extract(['siteName' => $this->config->SITE_NAME]);
       extract(['article' => $article]);
+      extract(['menuHtml' => $this->menuHtml]);
       include $articleInputFile;
       $htmlContent = ob_get_contents();
       ob_end_clean();
@@ -104,6 +103,7 @@ class SiteGenerator {
       extract(['siteAddress' => $this->config->SITE_ADDRESS]);
       extract(['siteName' => $this->config->SITE_NAME]);
       extract(['article' => $article]);
+      extract(['menuHtml' => $this->menuHtml]);
       include $articleInputFile;
       $htmlContent = ob_get_contents();
       ob_end_clean();
@@ -127,6 +127,7 @@ class SiteGenerator {
       extract(['siteAddress' => $this->config->SITE_ADDRESS]);
       extract(['siteName' => $this->config->SITE_NAME]);
       extract(['page' => $page]);
+      extract(['menuHtml' => $this->menuHtml]);
       include $pageInputFile;
       $htmlContent = ob_get_contents();
       ob_end_clean();
@@ -159,6 +160,7 @@ class SiteGenerator {
     extract(['siteName' => $this->config->SITE_NAME]);
     extract(['category' => $category]);
     extract(['articleListHtml' => $articleListHtml]);
+    extract(['menuHtml' => $this->menuHtml]);
     include $categoryInputFile;
     $htmlContent = ob_get_contents();
     ob_end_clean();
@@ -193,6 +195,7 @@ class SiteGenerator {
     extract(['siteName' => $this->config->SITE_NAME]);
     extract(['tag' => $tag]);
     extract(['articleListHtml' => $articleListHtml]);
+    extract(['menuHtml' => $this->menuHtml]);
     include $tagInputFile;
     $htmlContent = ob_get_contents();
     ob_end_clean();

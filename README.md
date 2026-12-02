@@ -33,7 +33,7 @@ To install `SimpleCMS`, follow these steps:
     - content
       - config
         - config.properties // site-specific settings; keep this with content when deploying updates
-      - components // shared site components; menu.html is generated from the database
+      - components // shared site-specific header and footer components
       - articles // this is for your content
       - database // this is the json file for linking the content
     - database
