@@ -1,8 +1,3 @@
-<?php
-  // Set the Content-Type header with charset
-  header('Content-Type: text/html; charset=utf-8');
-  header('Cache-Control: max-age=3600');
-?>
 <!DOCTYPE html>
 <html lang="en-US">
   <head>

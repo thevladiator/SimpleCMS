@@ -33,6 +33,44 @@
         };
         xhr.send();
       }
+
+      async function editArticle(slug, title) {
+        const status = document.getElementById('editor-status');
+        status.textContent = 'Loading article...';
+        try {
+          const response = await fetch('article-content.php?slug=' + encodeURIComponent(slug));
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to load article.');
+          document.getElementById('editor-title').textContent = 'Editing: ' + title;
+          document.getElementById('article-slug').value = slug;
+          document.getElementById('article-html').value = result.content;
+          status.textContent = '';
+          document.getElementById('article-editor').hidden = false;
+          document.getElementById('article-html').focus();
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
+
+      async function saveArticle() {
+        const status = document.getElementById('editor-status');
+        status.textContent = 'Saving...';
+        try {
+          const response = await fetch('article-content.php', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              slug: document.getElementById('article-slug').value,
+              content: document.getElementById('article-html').value
+            })
+          });
+          const result = await response.json();
+          if (!response.ok) throw new Error(result.error || 'Unable to save article.');
+          status.textContent = 'Saved successfully.';
+        } catch (error) {
+          status.textContent = error.message;
+        }
+      }
     </script>
   </head>
   <body>
@@ -40,13 +78,13 @@
     <ol>
       <li><a href="javascript:void(0);" onclick="generateSite();">Generate Entire Static Blog</a></li>
     </ol>
-    <h2>Generate Individual Articles:</h2>
+    <h2>Articles:</h2>
     <table>
       <thead>
         <tr>
           <th>Title</th>
           <th>Last Generated</th>
-          <th>Action</th>
+          <th>Actions</th>
         </tr>
       </thead>
       <tbody>
@@ -59,11 +97,23 @@ $articles = $contentList->getArticles();
 foreach($articles as $article) {
   $filePath = $config->SITE_ROOT . "/articles/{$article->slug}.html";
   $lastGenerated = file_exists($filePath) ? date('Y-m-d H:i:s', filemtime($filePath)) : 'Not generated yet';
-  echo "<tr><td>{$article->title}</td><td>{$lastGenerated}</td><td><button onclick=\"generateArticle('{$article->slug}')\">Generate</button></td></tr>";
+  $title = htmlspecialchars($article->title, ENT_QUOTES, 'UTF-8');
+  $jsTitle = json_encode($article->title, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+  $jsSlug = json_encode($article->slug, JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT);
+  $generated = htmlspecialchars($lastGenerated, ENT_QUOTES, 'UTF-8');
+  echo "<tr><td>{$title}</td><td>{$generated}</td><td><button type=\"button\" onclick='editArticle({$jsSlug}, {$jsTitle})'>Edit</button> <button type=\"button\" onclick='generateArticle({$jsSlug})'>Generate</button></td></tr>";
 }
 ?>
       </tbody>
     </table>
+    <section id="article-editor" hidden>
+      <h2 id="editor-title">Editing article</h2>
+      <input type="hidden" id="article-slug">
+      <label for="article-html">Article HTML</label>
+      <textarea id="article-html" spellcheck="false"></textarea>
+      <button type="button" onclick="saveArticle()">Save</button>
+      <span id="editor-status" role="status" aria-live="polite"></span>
+    </section>
     <h2>Output:</h2>
     <div id="output"></div>
   </body>
